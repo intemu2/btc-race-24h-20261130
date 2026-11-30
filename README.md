@@ -19,6 +19,8 @@ only, no network, no wall clock, no file I/O.
   in 5 slices over the last 5 bars instead.
 - No re-entry: after the exit the bot stops. Re-entering bought the dip
   off the new post-exit high (a local top) and lost $22.25 in dev testing.
+- Selection: D=0.60%/T=2.00% beat D=0.50%/T=1.50% on dev (+$20.65 vs
+  +$17.77) and on robustness (rolling 720-bar windows 6/7 positive vs 5/7).
 
 ## Layout
 

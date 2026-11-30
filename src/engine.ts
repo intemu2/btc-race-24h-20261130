@@ -11,7 +11,8 @@
 //  3. avgBuy dihitung dari notional yang terkonfirmasi terisi (bukan dari
 //     state.positions.cost), persis seperti sim (cost += notional per fill).
 // Semua aritmetika qty x harga memakai BigInt: qty ~1,7e6 x close ~6e9 =
-// ~1e16 melebihi Number.MAX_SAFE_INTEGER.
+// ~1e16 melebihi Number.MAX_SAFE_INTEGER. Riwayat closes tumbuh paling
+// banyak sampai WINDOW_BARS entri (satu window penuh).
 import {
   DIP_BPS,
   ENTRY_SLICES,
@@ -113,7 +114,8 @@ export function decide(state: BarsState, idx: number): Order | null {
     }
   }
 
-  // Fase holding: keluar bila TP +2,00% kena, atau 5 bar terakhir window.
+  // Fase holding: TP dicek dulu, baru batas akhir window — bila TP kena di
+  // 5 bar terakhir, keluar via TP (5 slice) sama seperti bar lainnya.
   if (phase === 'holding') {
     if (avgBuy > 0n && close * 10000n >= avgBuy * (10000n + BigInt(TP_BPS))) {
       phase = 'exiting';

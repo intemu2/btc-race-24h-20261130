@@ -4,9 +4,10 @@
 // sampai close naik 2,00% dari harga beli rata-rata, keluar dalam 5 slice.
 // Dipilih dari grid 29 kombinasi + putaran 2 (sensitivitas 20 kombinasi,
 // rolling window 720 bar, stress kit race 4h): dev +$20,65, 10 trade,
-// DD 1,00%, rolling 6/7 positif, stress 4h +$9,42. Re-entry DITOLAK —
-// entry ulang membeli dip dari high baru pasca-TP (= puncak lokal) dan
-// merugi -$22,25 di dev.
+// DD 1,00%, rolling 6/7 positif, stress 4h +$9,42. Dipilih atas D=0,50%/
+// T=1,50% (dev +$17,77, rolling 5/7) karena menang di dev DAN robustness.
+// Re-entry DITOLAK — entry ulang membeli dip dari high baru pasca-TP
+// (= puncak lokal) dan merugi -$22,25 di dev.
 // Semua nilai uang dalam quote units protokol (1 USDC = 1_000_000 units);
 // harga close dalam skala 1e5; qty dalam 1e-8 BTC.
 export const SYMBOL = 'CBBTC';
